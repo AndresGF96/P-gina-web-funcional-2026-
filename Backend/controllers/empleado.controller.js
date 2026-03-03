@@ -1,42 +1,51 @@
 const Empleado = require('../models/empleado');
 const empleadoCtrl = {};
 
-// Obtener todos los empleados
+// Obtener todos
 empleadoCtrl.getEmpleados = async (req, res) => {
     const empleados = await Empleado.find();
     res.json(empleados);
 };
 
-// Crear empleado
-// Cambia esto en empleado.controller.js
+// CREAR (Corregido para leer el formulario en español)
 empleadoCtrl.createEmpleado = async (req, res) => {
-    const empleado = new Empleado(req.body); // Esto toma todos los campos automáticamente
-    await empleado.save();
-    res.json({ status: 'Empleado guardado' });
+    try {
+        const empleado = new Empleado({
+            nombre: req.body.nombre,
+            puesto: req.body.puesto,
+            oficina: req.body.oficina,
+            salario: req.body.salario
+        });
+        await empleado.save();
+        res.json({ status: 'Empleado guardado' });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 };
 
-// Obtener UN solo empleado (necesario para cuando das clic en Editar)
+// EDITAR (Corregido para leer el formulario en español)
+empleadoCtrl.editEmpleado = async (req, res) => {
+    const { id } = req.params;
+    try {
+        const actualizado = {
+            nombre: req.body.nombre,
+            puesto: req.body.puesto,
+            oficina: req.body.oficina,
+            salario: req.body.salario
+        };
+        await Empleado.findByIdAndUpdate(id, { $set: actualizado }, { new: true });
+        res.json({ status: 'Empleado actualizado' });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+};
+
+// Eliminar y obtener uno solo se quedan igual...
 empleadoCtrl.getEmpleado = async (req, res) => {
     const empleado = await Empleado.findById(req.params.id);
     res.json(empleado);
 };
 
-// Editar empleado
-// Editar empleado corregido
-empleadoCtrl.editEmpleado = async (req, res) => {
-    const { id } = req.params;
-    // IMPORTANTE: Los nombres de la izquierda deben ser IGUALES a tu Modelo de Mongoose
-    const empleado = {
-        nombre: req.body.nombre,
-        puesto: req.body.puesto,
-        oficina: req.body.oficina,
-        salario: req.body.salario
-    };
-    await Empleado.findByIdAndUpdate(id, {$set: empleado}, {new: true});
-    res.json({ status: 'Empleado actualizado' });
-};
-
-// Eliminar empleado
 empleadoCtrl.deleteEmpleado = async (req, res) => {
     await Empleado.findByIdAndDelete(req.params.id);
     res.json({ status: 'Empleado eliminado' });

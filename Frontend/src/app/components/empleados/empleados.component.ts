@@ -27,36 +27,34 @@ export class EmpleadosComponent implements OnInit {
     );
   }
 
-  addEmpleado(form: NgForm) {
-    if (form.value._id) {
-      this.empleadoService.putEmpleado(form.value).subscribe(
-        (res: any) => {
-          this.resetForm(form);
-          this.getEmpleados();
-          M.toast({html: 'Empleado Actualizado'});
-        },
-        (err: any) => console.error(err)
-      );
-    } else {
-      // IMPORTANTE: Limpiamos el ID vacío para evitar el error 500 que vimos antes
-      delete form.value._id;
-      this.empleadoService.postEmpleado(form.value).subscribe(
-        (res: any) => {
-          this.resetForm(form);
-          this.getEmpleados();
-          M.toast({html: 'Empleado Guardado'});
-        },
-        (err: any) => {
-          console.error(err);
-          M.toast({html: 'Error al guardar'});
-        }
-      );
-    }
-  }
+addEmpleado(form: NgForm) {
+  if (form.value._id) {
+    // EDITAR
+    this.empleadoService.putEmpleado(form.value).subscribe(res => {
+      this.resetForm(form);
+      this.getEmpleados();
+      M.toast({html: 'Empleado Actualizado'});
+    });
+  } else {
+    // GUARDAR (Eliminamos el _id vacío para evitar el Error 500)
+    const nuevoEmpleado = form.value;
+    delete nuevoEmpleado._id;
 
-  editEmpleado(empleado: Empleado) {
-    this.empleadoService.selectedEmpleado = empleado;
+    this.empleadoService.postEmpleado(nuevoEmpleado).subscribe(res => {
+      this.resetForm(form);
+      this.getEmpleados();
+      M.toast({html: 'Empleado Guardado'});
+    }, err => {
+      console.error(err);
+      M.toast({html: 'Error al guardar'});
+    });
   }
+}
+
+editEmpleado(empleado: Empleado) {
+  // Ahora que el modelo es igual, esto funcionará perfecto
+  this.empleadoService.selectedEmpleado = empleado;
+}
 
   deleteEmpleado(_id: string) {
     if (confirm('¿Seguro que deseas eliminar este empleado?')) {

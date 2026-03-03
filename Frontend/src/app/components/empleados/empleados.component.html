@@ -16,21 +16,28 @@
             <input type="hidden" name="_id" [(ngModel)]="empleadoService.selectedEmpleado._id">
 
             <div class="input-field">
-              <input type="text" name="name" [(ngModel)]="empleadoService.selectedEmpleado.name" placeholder="Nombre completo" required>
-            </div>
-            <div class="input-field">
-              <input type="text" name="position" [(ngModel)]="empleadoService.selectedEmpleado.position" placeholder="Cargo" required>
-            </div>
-            <div class="input-field">
-              <input type="text" name="office" [(ngModel)]="empleadoService.selectedEmpleado.office" placeholder="Oficina/Ciudad" required>
-            </div>
-            <div class="input-field">
-              <input type="number" name="salary" [(ngModel)]="empleadoService.selectedEmpleado.salary" placeholder="Salario" required>
+              <input type="text" name="nombre" [(ngModel)]="empleadoService.selectedEmpleado.nombre" placeholder="Nombre completo" required>
             </div>
             
-            <div class="card-action">
-              <button class="btn blue darken-2">Guardar</button>
-              <button type="button" (click)="resetForm(empleadoForm)" class="btn right grey">Limpiar</button>
+            <div class="input-field">
+              <input type="text" name="puesto" [(ngModel)]="empleadoService.selectedEmpleado.puesto" placeholder="Cargo" required>
+            </div>
+            
+            <div class="input-field">
+              <input type="text" name="oficina" [(ngModel)]="empleadoService.selectedEmpleado.oficina" placeholder="Oficina/Ciudad" required>
+            </div>
+            
+            <div class="input-field">
+              <input type="number" name="salario" [(ngModel)]="empleadoService.selectedEmpleado.salario" placeholder="Salario" required>
+            </div>
+            
+            <div class="card-action" style="display: flex; flex-direction: column; gap: 10px;">
+              <button class="btn blue darken-2" style="width: 100%;">
+                Guardar
+              </button>
+              <button type="button" (click)="resetForm(empleadoForm)" class="btn grey" style="width: 100%;">
+                Limpiar
+              </button>
             </div>
           </form>
         </div>
@@ -38,31 +45,31 @@
     </div>
 
     <div class="col s12 m7">
-      <table class="striped highlight">
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>Cargo</th>
-            <th>Oficina</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let empleado of empleadoService.empleados">
-            <td>{{ empleado.name }}</td>
-            <td>{{ empleado.position }}</td>
-            <td>{{ empleado.office }}</td>
-            <td>
-              <button (click)="editEmpleado(empleado)" class="btn-floating btn-small blue">
-                <i class="material-icons">edit</i>
-              </button>
-              <button (click)="deleteEmpleado(empleado._id)" class="btn-floating btn-small red" style="margin-left: 10px;">
-                <i class="material-icons">delete</i>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+<table class="striped highlight">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Cargo</th>
+      <th>Oficina</th>
+      <th>Salario</th> <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let empleado of empleadoService.empleados">
+      <td>{{ empleado.nombre }}</td>
+      <td>{{ empleado.puesto }}</td>
+      <td>{{ empleado.oficina }}</td>
+      <td>{{ empleado.salario | currency }}</td> <td>
+        <button (click)="editEmpleado(empleado)" class="btn-floating btn-small blue">
+          <i class="material-icons">edit</i>
+        </button>
+        <button (click)="deleteEmpleado(empleado._id)" class="btn-floating btn-small red" style="margin-left: 10px;">
+          <i class="material-icons">delete</i>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
     </div>
   </div>
 </div>

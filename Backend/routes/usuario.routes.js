@@ -4,8 +4,10 @@ const usuarioCtrl = require('../controllers/usuario.controller');
 
 router.get('/', usuarioCtrl.getUsuarios);
 router.post('/', usuarioCtrl.createUsuario);
-router.post('/login', usuarioCtrl.login);
-router.put('/:id', usuarioCtrl.editUsuario);    // <--- ¡Asegúrate de que esto esté!
-router.delete('/:id', usuarioCtrl.deleteUsuario); // <--- ¡Asegúrate de que esto esté!
+// ESTA ES LA LÍNEA QUE TE FALTA:
+router.post('/login', usuarioCtrl.login); 
+
+router.put('/:id', usuarioCtrl.editUsuario);
+router.delete('/:id', usuarioCtrl.deleteUsuario);
 
 module.exports = router;

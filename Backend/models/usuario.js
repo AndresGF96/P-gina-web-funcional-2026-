@@ -1,26 +1,22 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
-const bcrypt = require('bcryptjs'); // Importamos la librería
+const bcrypt = require('bcryptjs');
 
 const UsuarioSchema = new Schema({
     nombre: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
+    email: { type: String, required: true }, // Sin unique: true para evitar bloqueos
     password: { type: String, required: true }
 });
 
-// Este código corre JUSTO ANTES de guardar en la DB
-UsuarioSchema.pre('save', async function (next) {
-    const user = this;
-    // Solo encripta si la contraseña es nueva o fue modificada
-    if (!user.isModified('password')) return next();
+// Encriptación moderna compatible con async/await
+UsuarioSchema.pre('save', async function () {
+    if (!this.isModified('password')) return;
 
     try {
         const salt = await bcrypt.genSalt(10);
-        const hash = await bcrypt.hash(user.password, salt);
-        user.password = hash;
-        next();
+        this.password = await bcrypt.hash(this.password, salt);
     } catch (err) {
-        next(err);
+        throw err; 
     }
 });
 
